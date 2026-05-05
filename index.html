@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日常天气助手</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="assistant-panel" aria-labelledby="app-title">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Daily Weather Assistant</p>
+            <h1 id="app-title">今天怎么穿？</h1>
+            <p class="subtitle">
+              打开后自动定位，查看实时气温、体感温度、天气预报，并给出日常穿衣和出门建议。
+            </p>
+          </div>
+          <button class="refresh-button" id="refresh-button" type="button">重新定位</button>
+        </header>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+
+        <form class="manual-search" id="manual-form">
+          <label for="city-input">定位不可用时，可手动输入城市</label>
+          <div class="search-row">
+            <input id="city-input" name="city" type="search" placeholder="例如：上海、北京、Tokyo" />
+            <button type="submit" id="city-button">查询城市</button>
+          </div>
+        </form>
+
+        <section class="dashboard is-hidden" id="dashboard" aria-label="天气助手结果">
+          <article class="today-card">
+            <div class="today-main">
+              <div>
+                <p class="location" id="location-name">当前位置</p>
+                <p class="weather-text" id="weather-text"></p>
+              </div>
+              <div class="temp-block">
+                <span class="temperature" id="temperature"></span>
+                <span class="unit">°C</span>
+              </div>
+            </div>
+            <div class="advice-box">
+              <p class="advice-title">今日建议</p>
+              <p class="advice-text" id="advice-text"></p>
+            </div>
+          </article>
+
+          <section class="metrics-grid" aria-label="实时天气指标">
+            <article>
+              <span>体感温度</span>
+              <strong id="apparent-temperature"></strong>
+            </article>
+            <article>
+              <span>湿度</span>
+              <strong id="humidity"></strong>
+            </article>
+            <article>
+              <span>风速</span>
+              <strong id="wind-speed"></strong>
+            </article>
+            <article>
+              <span>降雨概率</span>
+              <strong id="rain-probability"></strong>
+            </article>
+          </section>
+
+          <section class="forecast-section">
+            <div class="section-heading">
+              <h2>未来 5 天</h2>
+              <p id="updated-at"></p>
+            </div>
+            <div class="forecast-list" id="forecast-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
